@@ -2,6 +2,8 @@
 
 Release index for Stats. Each entry links to the full release notes; this page only summarizes what changed and what it means for an upgrade.
 
+The source tree also contains an unreleased [0.3.3-alpha.1 Paper 26.3 compatibility candidate](docs/COMPATIBILITY_26.3.md). It is not a published release.
+
 | Version | Focus | Config version | Schema version | Paper API target |
 | --- | --- | --- | --- | --- |
 | [0.3.2](docs/RELEASE_0.3.2.md) | Packaging and licensing | 4 | 2 | 26.2 build 112 |

@@ -1,6 +1,7 @@
 package com.playcity.stats.collect;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assumptions;
 
 import java.util.List;
 import java.util.regex.Pattern;
@@ -41,5 +42,18 @@ class CommandNormalizerTest {
             normalizer.normalize(null, "/warp private-home-name")
         );
         assertTrue(normalizer.normalize(null, "/" + "a".repeat(256)).commandKey().isEmpty());
+    }
+
+    @Test
+    void capturesNewPaper263MaterialAsSafeWorldEditVariant() {
+        Assumptions.assumeTrue(System.getProperty("paperApiVersion", "").startsWith("26.3"));
+        CommandNormalizer worldEditNormalizer = new CommandNormalizer(new CommandAliasConfig(List.of(
+            new CommandAliasRule("worldedit:set", List.of(Pattern.compile("^//set$")), false, List.of("material"))
+        )));
+
+        assertEquals(
+            new CommandNormalizer.NormalizedCommand("worldedit:set", "material=poplar_planks"),
+            worldEditNormalizer.normalize(null, "//set poplar_planks")
+        );
     }
 }

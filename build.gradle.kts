@@ -6,8 +6,9 @@ plugins {
 }
 
 group = "com.playcity"
-version = "0.3.2"
+version = "0.3.3-alpha.1"
 val pluginVersion = version.toString()
+val paperApiVersion = providers.gradleProperty("paperApiVersion").orElse("26.3.build.35-alpha").get()
 
 repositories {
     mavenCentral()
@@ -15,7 +16,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.2.build.112-stable")
+    compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
     implementation("com.zaxxer:HikariCP:5.1.0")
     implementation("org.xerial:sqlite-jdbc:3.46.1.3")
     implementation("org.postgresql:postgresql:42.7.5")
@@ -23,7 +24,7 @@ dependencies {
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
-    testImplementation("io.papermc.paper:paper-api:26.2.build.112-stable")
+    testImplementation("io.papermc.paper:paper-api:$paperApiVersion")
     testImplementation("org.mariadb.jdbc:mariadb-java-client:3.5.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -68,6 +69,7 @@ tasks.shadowJar {
 tasks.test {
     useJUnitPlatform()
     jvmArgs("--enable-native-access=ALL-UNNAMED")
+    systemProperty("paperApiVersion", paperApiVersion)
 }
 
 tasks.jar {

@@ -2,6 +2,8 @@
 
 **Stats by PLAYCITY BLOCK** — release `0.3.2`
 
+This source tree builds the unreleased `0.3.3-alpha.1` compatibility candidate. The published release remains `0.3.2`; see [Paper 26.3 compatibility](docs/COMPATIBILITY_26.3.md) before using a candidate build.
+
 [한국어 문서](README.ko.md) · [Repository](https://github.com/tdbgo/stats-minecraft-plugin) · [Issues](https://github.com/tdbgo/stats-minecraft-plugin/issues) · [Release v0.3.2](https://github.com/tdbgo/stats-minecraft-plugin/releases/tag/v0.3.2)
 
 Stats is a server-only Paper plugin that records what your players do, in a form you can query. It is not a dashboard, a moderation tool, or a raw event log. It collects a fixed, documented set of player activity counters and writes them to a database you control, so you can build reports on top of them with ordinary SQL.
@@ -339,7 +341,7 @@ When reporting a problem, include the Stats version, the Paper build, the Java v
 ./gradlew clean test build
 ```
 
-The build uses the Gradle 9.6.1 wrapper and a Java 25 toolchain. Output is `build/libs/Stats-0.3.2.jar`. The `check` task also runs `verifyDistribution`, which asserts that the plugin class is present, that MariaDB Connector/J and the Paper/Bukkit API are absent, and that every required license notice is packaged.
+The build uses the Gradle 9.6.1 wrapper and a Java 25 toolchain. The current source produces `build/libs/Stats-0.3.3-alpha.1.jar` against Paper API `26.3.build.35-alpha` by default. For a 26.2 API compatibility build, pass `-PpaperApiVersion=26.2.build.112-stable`. The `check` task also runs `verifyDistribution`, which asserts that the plugin class is present, that MariaDB Connector/J and the Paper/Bukkit API are absent, and that every required license notice is packaged.
 
 ### License
 

@@ -2,6 +2,8 @@
 
 **Stats by PLAYCITY BLOCK** — 릴리스 `0.3.2`
 
+현재 소스는 미출시 `0.3.3-alpha.1` 호환성 후보를 빌드합니다. 공개 릴리스는 여전히 `0.3.2`입니다. 후보 빌드 사용 전 [Paper 26.3 호환성 검증](docs/COMPATIBILITY_26.3.md)을 확인하십시오.
+
 [English](README.md) · [저장소](https://github.com/tdbgo/stats-minecraft-plugin) · [이슈](https://github.com/tdbgo/stats-minecraft-plugin/issues) · [릴리스 v0.3.2](https://github.com/tdbgo/stats-minecraft-plugin/releases/tag/v0.3.2)
 
 Stats는 플레이어 활동을 조회 가능한 형태로 기록하는 서버 전용 Paper 플러그인입니다. 대시보드도, 관리 도구도, 원시 이벤트 로그도 아닙니다. 문서화된 고정 범위의 활동 카운터만 수집해 운영자가 관리하는 데이터베이스에 저장하므로, 보고서는 일반 SQL로 직접 만들 수 있습니다.
@@ -339,7 +341,7 @@ Stats 자체에는 텔레메트리, 업데이트 확인, 메트릭 보고, 어�
 ./gradlew clean test build
 ```
 
-빌드는 Gradle 9.6.1 wrapper와 Java 25 toolchain을 사용합니다. 결과물은 `build/libs/Stats-0.3.2.jar`입니다. `check` 태스크는 `verifyDistribution`도 실행해 플러그인 클래스 존재, MariaDB Connector/J와 Paper/Bukkit API 부재, 필수 라이선스 고지 포함을 검증합니다.
+빌드는 Gradle 9.6.1 wrapper와 Java 25 toolchain을 사용합니다. 현재 소스의 결과물은 `build/libs/Stats-0.3.3-alpha.1.jar`이며 기본 Paper API 대상은 `26.3.build.35-alpha`입니다. 26.2 API 호환성 빌드에는 `-PpaperApiVersion=26.2.build.112-stable`을 지정하십시오. `check` 태스크는 `verifyDistribution`도 실행해 플러그인 클래스 존재, MariaDB Connector/J와 Paper/Bukkit API 부재, 필수 라이선스 고지 포함을 검증합니다.
 
 ### 라이선스
 
