@@ -1,4 +1,8 @@
-# Paper 26.3 compatibility candidate
+# Paper 26.3 compatibility
+
+Stats 0.4.0 targets Paper 26.3 stable build 273 and Java 25. The unit tests also pass against the previous Paper 26.2 build 112 API. A loopback-only 26.3 build 273 server loaded the distribution, entered safe mode, activated SQLite, returned a successful database ping, reloaded the plugin-specific metrics opt-out and shut down cleanly. SQLite passed its integrity check. The pre-registration build reported `unregistered build`. The registered distribution embeds project ID `35846`. [Official Paper builds](https://fill.papermc.io/v3/projects/paper/versions/26.3/builds)
+
+## Historical alpha candidate
 
 Stats `0.3.3-alpha.1` is an unreleased source build for Minecraft/Paper 26.3. As of September 23, 2026, the newest build listed by the [official Paper downloads API](https://fill.papermc.io/v3/projects/paper/versions/26.3/builds) was build 35 in the ALPHA channel. Do not treat alpha validation as stable-build approval. The published Stats release remains `0.3.2` for Paper 26.2.
 

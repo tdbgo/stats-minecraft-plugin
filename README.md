@@ -1,8 +1,8 @@
 # Stats
 
-**Stats by PLAYCITY BLOCK** — release `0.3.2`
+**Stats by PLAYCITY BLOCK** — 0.4.0 pre-release · [Known limitations](docs/RELEASE_0.4.0.md)
 
-This source tree builds the unreleased `0.3.3-alpha.1` compatibility candidate. The published release remains `0.3.2`; see [Paper 26.3 compatibility](docs/COMPATIBILITY_26.3.md) before using a candidate build.
+This source builds Stats 0.4.0 for Paper 26.3 stable build 273 and Java 25. Participating servers report usage to the [playcity-stats dashboard](https://bstats.org/plugin/bukkit/playcity-stats/35846).
 
 [한국어 문서](README.ko.md) · [Repository](https://github.com/tdbgo/stats-minecraft-plugin) · [Issues](https://github.com/tdbgo/stats-minecraft-plugin/issues) · [Release v0.3.2](https://github.com/tdbgo/stats-minecraft-plugin/releases/tag/v0.3.2)
 
@@ -20,20 +20,20 @@ Delivery is built to survive database outages. Every non-empty batch gets a UUID
 
 | Item | Requirement |
 | --- | --- |
-| Server | Paper, Minecraft/Paper `26.2` |
-| Verified build | Paper 26.2 build 112 (compile and test target) |
+| Server | Paper, Minecraft/Paper `26.3` |
+| Verified build | Paper 26.3 build 273 (compile and test target) |
 | Java | 25 |
 | Side | Server only — clients install nothing |
 | Storage | SQLite (built in), or PostgreSQL, or MySQL/MariaDB |
 
-The plugin descriptor declares `api-version: "26.2"`, and the project builds against Paper API `26.2.build.112-stable`. Other builds inside the 26.2 line are not verified by this repository.
+The descriptor declares a minimum API of `26.2`. The default compile target is Paper API `26.3.build.273-stable`.
 
 MySQL and MariaDB are reached through MariaDB Connector/J, which Paper resolves separately. See [Network behavior](#63-network-behavior).
 
 ## 2. Installation
 
 1. Stop the server.
-2. Copy `Stats-0.3.2.jar` into the Paper `plugins` directory.
+2. Copy `Stats-0.4.0.jar` into the Paper `plugins` directory.
 3. Start the server once. Stats writes `plugins/Stats/config.yml` and `plugins/Stats/command-aliases.yml`, then stops there. Nothing is collected yet and no database is contacted, because `setup.enabled` is `false`.
 4. Edit `plugins/Stats/config.yml`.
 5. Set `setup.enabled: true`, then restart the server or run `/stats reload`.
@@ -195,9 +195,9 @@ Undelivered batches are held in `plugins/Stats/spool/<storage-id>/`, where `<sto
 
 ### 6.3 Network behavior
 
-Stats itself has no telemetry, no update checker, no metrics reporter, and no HTTP endpoint of any kind. The only connection it opens is the JDBC connection to the database you configured. With `database.type: sqlite`, it opens no network connection at all.
+In registered builds, bStats reports aggregate usage roughly every 30 minutes while Stats is active. Public charts show participating servers, concurrent players, and version distributions. Individual servers are anonymous. Disable reporting with `metrics.bstats.enabled: false` or the global `enabled: false` in `plugins/bStats/config.yml`. Player activity stored in your database stays private. [Registration and build instructions](docs/CONFIG.md#bstats)
 
-One separate case exists, and it belongs to Paper rather than to the plugin. `plugin.yml` declares `org.mariadb.jdbc:mariadb-java-client:3.5.2` as a Paper library. MariaDB Connector/J is **not** shaded into `Stats-0.3.2.jar` — the build fails if it is. Paper resolves that coordinate from Maven Central and caches the JAR in its own library store.
+One separate case exists, and it belongs to Paper rather than to the plugin. `plugin.yml` declares `org.mariadb.jdbc:mariadb-java-client:3.5.2` as a Paper library. MariaDB Connector/J is **not** shaded into `Stats-0.4.0.jar` — the build fails if it is. Paper resolves that coordinate from Maven Central and caches the JAR in its own library store.
 
 What this means concretely:
 
@@ -210,21 +210,21 @@ Do not treat a fresh, fully offline installation as supported unless that artifa
 
 ## 7. Upgrades and compatibility
 
-**Upgrading to 0.3.2**
+**Upgrading to 0.4.0**
 
 1. Stop the server normally. Do not use hot-reload tooling.
 2. Back up the database.
-3. Replace the old JAR with `Stats-0.3.2.jar`.
+3. Replace the old JAR with `Stats-0.4.0.jar`.
 4. Start the server and read the log for schema migration and durable batch recovery lines.
 5. Check `/stats status` and `/stats db ping`.
 6. Generate a little activity, run `/stats flush`, and confirm the fact tables grew.
 
-**Compatibility of 0.3.2**
+**Compatibility of 0.4.0**
 
 - `config-version` stays `4`. Schema version stays `2`.
-- Table names, columns, commands, permissions, and collection behavior are unchanged from 0.3.1.
+- Existing player-activity tables require no schema migration.
 - Existing SQLite, PostgreSQL, MySQL, and MariaDB configurations remain valid.
-- The only operational change is that MariaDB Connector/J now arrives as a Paper library instead of being bundled.
+- Section 6.3 covers the new plugin usage reporting option.
 
 **Schema and config migration**
 
@@ -341,7 +341,7 @@ When reporting a problem, include the Stats version, the Paper build, the Java v
 ./gradlew clean test build
 ```
 
-The build uses the Gradle 9.6.1 wrapper and a Java 25 toolchain. The current source produces `build/libs/Stats-0.3.3-alpha.1.jar` against Paper API `26.3.build.35-alpha` by default. For a 26.2 API compatibility build, pass `-PpaperApiVersion=26.2.build.112-stable`. The `check` task also runs `verifyDistribution`, which asserts that the plugin class is present, that MariaDB Connector/J and the Paper/Bukkit API are absent, and that every required license notice is packaged.
+The build uses the Gradle 9.6.1 wrapper and a Java 25 toolchain. The current source produces `build/libs/Stats-0.4.0.jar` against Paper API `26.3.build.273-stable` by default. For a 26.2 API compatibility build, pass `-PpaperApiVersion=26.2.build.112-stable`. The `check` task also runs `verifyDistribution`, which asserts that the plugin class is present, that MariaDB Connector/J and the Paper/Bukkit API are absent, and that every required license notice is packaged.
 
 ### License
 

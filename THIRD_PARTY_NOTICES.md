@@ -6,6 +6,7 @@ Stats project-authored source code and documentation are licensed under the MIT 
 
 | Component | Version | Purpose | Included in Stats JAR | License and preserved notice |
 | --- | ---: | --- | --- | --- |
+| bStats Bukkit and base | 3.2.1 | Aggregate plugin usage reporting | Yes, relocated | MIT, `META-INF/licenses/Stats/MIT-bStats.txt` |
 | HikariCP | 5.1.0 | JDBC connection pooling | Yes, shaded without relocation | Apache-2.0; `META-INF/licenses/Stats/Apache-2.0.txt` |
 | SLF4J API | 1.7.36 | HikariCP runtime API | Yes, shaded without relocation | MIT; `META-INF/licenses/Stats/MIT-SLF4J.txt` |
 | Xerial SQLite JDBC | 3.46.1.3 | Local SQLite driver and native libraries | Yes, shaded without relocation | Apache-2.0; upstream license entries plus `META-INF/licenses/Stats/Apache-2.0.txt` |
@@ -23,7 +24,7 @@ MariaDB Connector/J is excluded from the Shadow JAR. Paper downloads the unmodif
 
 | Component | Version | Scope | Included in Stats JAR | License |
 | --- | ---: | --- | --- | --- |
-| Paper API | 26.2 build 112 | Compile-only server API | No | Paper repository license and per-file notices |
+| Paper API | 26.3 build 273 | Compile-only server API | No | Paper repository license and per-file notices |
 | JUnit Jupiter | 5.11.4 | Test only | No | EPL-2.0 |
 | Shadow Gradle plugin | 9.6.1 | Build only | No | Apache-2.0 |
 | Gradle Wrapper / Gradle | 9.6.1 | Build bootstrap and build tool | No plugin runtime code | Apache-2.0 |

@@ -1,6 +1,6 @@
 # Configuration reference
 
-Describes the behavior of Stats 0.3.2. The current configuration version is `4`.
+Describes Stats 0.4.0. The current configuration version is `4`.
 
 The live file is `plugins/Stats/config.yml`. It is created from the bundled template on first run, written by the plugin's I/O thread. Changes take effect on a server restart or `/stats reload`, never immediately on save.
 
@@ -9,6 +9,14 @@ The live file is `plugins/Stats/config.yml`. It is created from the bundled temp
 - With the default `setup.enabled: false`, Stats opens no database connection, creates no schema, collects nothing, and uploads nothing. It logs a safe-mode warning and stops there.
 - Review the database settings, set `setup.enabled: true`, then restart or run `/stats reload`.
 - If reload initialization fails, the previously working runtime and its collection buffers are kept. The failure is reported to the command sender and the log.
+
+## bStats
+
+`metrics.bstats.enabled` defaults to `true`. Reporting requires an active Stats runtime, a registered build, and an enabled server-wide bStats configuration. Set the Stats option to `false` to opt out for this plugin. Set `enabled: false` in `plugins/bStats/config.yml` to opt out server-wide. Reload Stats or restart after changing either file.
+
+The distribution embeds the registered playcity-stats project ID `35846` from `gradle.properties`. Server operators can install the standard JAR without creating an account. Maintainers can explicitly build with `-PbstatsPluginId=0` to disable reporting in a private build. [playcity-stats dashboard](https://bstats.org/plugin/bukkit/playcity-stats/35846)
+
+On an active server, `/stats status` shows the local reporter state. A configured reporter schedules its first submission after about 3–6 minutes. Public charts refresh on the hour and half-hour. Check the project's dashboard to confirm receipt. [bStats timing](https://bstats.org/docs/troubleshooting)
 
 ## Database
 

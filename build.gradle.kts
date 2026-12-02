@@ -1,3 +1,4 @@
+import java.util.Properties
 import java.util.zip.ZipFile
 
 plugins {
@@ -6,9 +7,11 @@ plugins {
 }
 
 group = "com.playcity"
-version = "0.3.3-alpha.1"
+version = "0.4.0"
 val pluginVersion = version.toString()
-val paperApiVersion = providers.gradleProperty("paperApiVersion").orElse("26.3.build.35-alpha").get()
+val paperApiVersion = providers.gradleProperty("paperApiVersion").orElse("26.3.build.273-stable").get()
+val bstatsPluginId = providers.gradleProperty("bstatsPluginId").orElse("0").get().toInt()
+require(bstatsPluginId >= 0) { "bstatsPluginId must be 0 (unregistered) or a positive project ID" }
 
 repositories {
     mavenCentral()
@@ -17,6 +20,7 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
+    implementation("org.bstats:bstats-bukkit:3.2.1")
     implementation("com.zaxxer:HikariCP:5.1.0")
     implementation("org.xerial:sqlite-jdbc:3.46.1.3")
     implementation("org.postgresql:postgresql:42.7.5")
@@ -41,6 +45,10 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.processResources {
+    inputs.property("bstatsPluginId", bstatsPluginId)
+    filesMatching("META-INF/stats-bstats.properties") {
+        expand("bstatsPluginId" to bstatsPluginId)
+    }
     inputs.property("pluginVersion", pluginVersion)
     filesMatching("plugin.yml") {
         expand("version" to pluginVersion)
@@ -59,6 +67,7 @@ tasks.processResources {
 }
 
 tasks.shadowJar {
+    relocate("org.bstats", "com.playcity.stats.lib.bstats")
     archiveClassifier.set("")
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     isPreserveFileTimestamps = false
@@ -86,6 +95,11 @@ val verifyDistribution = tasks.register("verifyDistribution") {
         val archive = tasks.shadowJar.get().archiveFile.get().asFile
         ZipFile(archive).use { zip ->
             check(zip.getEntry("com/playcity/stats/StatsPlugin.class") != null)
+            check(zip.getEntry("com/playcity/stats/lib/bstats/bukkit/Metrics.class") != null)
+            check(zip.getEntry("org/bstats/bukkit/Metrics.class") == null)
+            val metricsProperties = Properties()
+            zip.getInputStream(zip.getEntry("META-INF/stats-bstats.properties")).use { metricsProperties.load(it) }
+            check(metricsProperties.getProperty("pluginId") == bstatsPluginId.toString())
             check(zip.getEntry("org/mariadb/jdbc/Driver.class") == null) {
                 "MariaDB Connector/J must remain an external Paper library"
             }
@@ -94,6 +108,7 @@ val verifyDistribution = tasks.register("verifyDistribution") {
             }) { "Paper/Bukkit API must not be bundled" }
             listOf(
                 "META-INF/LICENSE-Stats.txt",
+                "META-INF/licenses/Stats/MIT-bStats.txt",
                 "META-INF/THIRD_PARTY_NOTICES.md",
                 "META-INF/licenses/Stats/Apache-2.0.txt",
                 "META-INF/licenses/Stats/BSD-2-Clause-OnGres-SCRAM-2017.txt",

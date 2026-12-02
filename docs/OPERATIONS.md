@@ -11,6 +11,8 @@ Every command requires the `stats.admin` permission or operator status, and is s
 
 In safe mode, no database connection is created at all.
 
+On active 0.4.0 installations, `/stats status` also displays the local bStats configuration state. An unregistered build needs a distribution built with the project's bStats ID. [Registration, opt-out and dashboard verification](CONFIG.md#bstats)
+
 ## Implemented commands
 
 - `/stats reload`

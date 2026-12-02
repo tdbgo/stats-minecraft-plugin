@@ -1,8 +1,12 @@
 # Data catalog
 
-The exact collection scope implemented in Stats 0.3.2. The storage unit is session, hour, and day aggregates. No raw event stream is stored.
+Stats 0.4.0 stores session, hour, and day aggregates in the operator's database.
 
-## Identifiers
+## Public plugin usage
+
+Registered distributions use the standard bStats Bukkit reporter to measure adoption across independent servers. The public charts show participating server count, concurrent player total, and distributions of plugin version, Minecraft version, platform, Java, OS, CPU core count, online mode and country. A random server UUID lets bStats count reporting installations. Server names and addresses are unavailable in the charts. The standard report is independent of the player tables, with no custom charts or per-player events. Sampling costs one small report per participating installation roughly every 30 minutes. Downloads measure acquisition and cannot establish concurrent use. [Collection controls](CONFIG.md#bstats) · [bStats data guide](https://bstats.org/docs/server-owners)
+
+## Identifiers in the activity database
 
 Only `player_uuid` and a convenience `last_known_name` are used. No other identity field is recorded.
 

@@ -4,6 +4,8 @@ The current schema version is `2`. SQLite, PostgreSQL, and MySQL/MariaDB share t
 
 Physical table names carry the `database.tablePrefix`. The names below assume the default prefix `mstats_`.
 
+bStats hosts the optional public usage charts. Those reports create zero rows or indexes in the Stats database and require no schema migration.
+
 ## Metadata and idempotency
 
 - `mstats_meta`

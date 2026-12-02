@@ -7,6 +7,12 @@ setup:
   # Safe by default: no database connection or collection until explicitly enabled.
   enabled: false
 
+# Share standard aggregate usage with bStats when setup is active and the build is registered.
+# The server-wide plugins/bStats/config.yml opt-out takes precedence.
+metrics:
+  bstats:
+    enabled: true
+
 database:
   # sqlite | postgres | mysql
   type: sqlite

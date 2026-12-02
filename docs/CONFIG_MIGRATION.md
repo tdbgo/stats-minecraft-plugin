@@ -26,6 +26,7 @@ An existing file that already specifies `maximumPoolSize: 10` and `minimumIdle: 
 | Key | Fallback |
 | --- | --- |
 | `setup.enabled` | `false` |
+| `metrics.bstats.enabled` | `true` in 0.4.0. Reporting also requires a registered build and the global bStats setting. |
 | `database.type` | `sqlite` |
 | `database.tablePrefix` | `mstats_` |
 | `tick.intervalSeconds` | 5 seconds |

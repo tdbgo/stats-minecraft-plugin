@@ -2,7 +2,7 @@
 
 Release index for Stats. Each entry links to the full release notes; this page only summarizes what changed and what it means for an upgrade.
 
-The source tree also contains an unreleased [0.3.3-alpha.1 Paper 26.3 compatibility candidate](docs/COMPATIBILITY_26.3.md). It is not a published release.
+The [0.4.0 pre-release](docs/RELEASE_0.4.0.md) targets Paper 26.3 stable build 273 and adds standard bStats reporting for registered distributions. The distribution embeds project ID `35846`. [Public usage charts](https://bstats.org/plugin/bukkit/playcity-stats/35846) Config version 4 and schema version 2 are compatible. [Configuration and release build](docs/CONFIG.md#bstats)
 
 | Version | Focus | Config version | Schema version | Paper API target |
 | --- | --- | --- | --- | --- |

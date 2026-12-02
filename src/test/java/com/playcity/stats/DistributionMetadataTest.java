@@ -16,7 +16,7 @@ class DistributionMetadataTest {
     void descriptorDeclaresMariaDbAsAnExternalPaperLibrary() throws IOException {
         String descriptor = resourceText("plugin.yml");
 
-        assertTrue(descriptor.contains("version: 0.3.3-alpha.1"));
+        assertTrue(descriptor.contains("version: 0.4.0"));
         assertTrue(descriptor.contains("api-version: \"26.2\""));
         assertTrue(descriptor.contains("libraries:"));
         assertTrue(descriptor.contains("org.mariadb.jdbc:mariadb-java-client:3.5.2"));

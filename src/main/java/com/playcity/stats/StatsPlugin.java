@@ -236,7 +236,8 @@ public final class StatsPlugin extends JavaPlugin implements Listener {
                 new StatsAccumulator(),
                 normalizer,
                 databaseManager,
-                durableWriter
+                durableWriter,
+                UsageMetrics.start(this, config.getBoolean("metrics.bstats.enabled", true))
             );
         } catch (Exception e) {
             databaseManager.close();
@@ -354,6 +355,7 @@ public final class StatsPlugin extends JavaPlugin implements Listener {
 
     private void retireContext(RuntimeContext context, boolean submitFlush) {
         if (context.retired.compareAndSet(false, true)) {
+            context.usageMetrics.stop();
             retiredContexts.add(context);
         }
         if (submitFlush) {
@@ -553,6 +555,7 @@ public final class StatsPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("Stats: version=" + getPluginMeta().getVersion());
             sender.sendMessage("Stats: active=" + active + ", initializing=" + initializing);
             if (context != null) {
+                sender.sendMessage("Stats: bStats=" + context.usageMetrics.status());
                 sender.sendMessage("Stats: db.type=" + context.databaseManager.dbType().name().toLowerCase(Locale.ROOT)
                     + ", tablePrefix=" + context.databaseManager.tablePrefix());
                 sender.sendMessage("Stats: pendingRows=" + context.pendingRows
@@ -1019,6 +1022,7 @@ public final class StatsPlugin extends JavaPlugin implements Listener {
         private final CommandNormalizer commandNormalizer;
         private final DatabaseManager databaseManager;
         private final DurableStatsWriter writer;
+        private final UsageMetrics usageMetrics;
         private final AtomicBoolean flushQueued = new AtomicBoolean();
         private final AtomicBoolean retired = new AtomicBoolean();
         private final AtomicBoolean closed = new AtomicBoolean();
@@ -1032,7 +1036,8 @@ public final class StatsPlugin extends JavaPlugin implements Listener {
             StatsAccumulator accumulator,
             CommandNormalizer commandNormalizer,
             DatabaseManager databaseManager,
-            DurableStatsWriter writer
+            DurableStatsWriter writer,
+            UsageMetrics usageMetrics
         ) {
             this.generation = generation;
             this.settings = settings;
@@ -1040,10 +1045,12 @@ public final class StatsPlugin extends JavaPlugin implements Listener {
             this.commandNormalizer = commandNormalizer;
             this.databaseManager = databaseManager;
             this.writer = writer;
+            this.usageMetrics = usageMetrics;
         }
 
         private void close() {
             if (closed.compareAndSet(false, true)) {
+                usageMetrics.stop();
                 databaseManager.close();
             }
         }

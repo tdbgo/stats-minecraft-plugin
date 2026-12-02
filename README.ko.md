@@ -1,8 +1,8 @@
 # Stats
 
-**Stats by PLAYCITY BLOCK** — 릴리스 `0.3.2`
+**Stats by PLAYCITY BLOCK** — 0.4.0 시험 배포판 · [시험 배포 제한사항](docs/RELEASE_0.4.0.md)
 
-현재 소스는 미출시 `0.3.3-alpha.1` 호환성 후보를 빌드합니다. 공개 릴리스는 여전히 `0.3.2`입니다. 후보 빌드 사용 전 [Paper 26.3 호환성 검증](docs/COMPATIBILITY_26.3.md)을 확인하십시오.
+이 소스는 Paper 26.3 안정 빌드 273과 Java 25를 대상으로 합니다. 보고에 참여한 서버 수와 동시 접속자 수는 [playcity-stats 대시보드](https://bstats.org/plugin/bukkit/playcity-stats/35846)에서 확인할 수 있습니다.
 
 [English](README.md) · [저장소](https://github.com/tdbgo/stats-minecraft-plugin) · [이슈](https://github.com/tdbgo/stats-minecraft-plugin/issues) · [릴리스 v0.3.2](https://github.com/tdbgo/stats-minecraft-plugin/releases/tag/v0.3.2)
 
@@ -20,20 +20,20 @@ Stats는 플레이어 활동을 조회 가능한 형태로 기록하는 서버 �
 
 | 항목 | 요구 사항 |
 | --- | --- |
-| 서버 | Paper, Minecraft/Paper `26.2` |
-| 검증된 빌드 | Paper 26.2 build 112 (컴파일 및 테스트 대상) |
+| 서버 | Paper, Minecraft/Paper `26.3` |
+| 검증된 빌드 | Paper 26.3 build 273 (컴파일 및 테스트 대상) |
 | Java | 25 |
 | 설치 위치 | 서버 전용 — 클라이언트에는 아무것도 설치하지 않습니다 |
 | 저장소 | SQLite(내장), PostgreSQL, MySQL/MariaDB |
 
-플러그인 descriptor는 `api-version: "26.2"`를 선언하며, 프로젝트는 Paper API `26.2.build.112-stable`로 빌드합니다. 26.2 계열의 다른 빌드는 이 저장소에서 검증하지 않았습니다.
+플러그인 descriptor의 최소 API는 `26.2`이며 기본 빌드 대상은 Paper API `26.3.build.273-stable`입니다.
 
 MySQL과 MariaDB는 MariaDB Connector/J로 연결하며, 이 드라이버는 Paper가 별도로 확보합니다. [네트워크 동작](#63-네트워크-동작)을 참고하십시오.
 
 ## 2. 설치
 
 1. 서버를 정지합니다.
-2. `Stats-0.3.2.jar`를 Paper의 `plugins` 디렉터리에 복사합니다.
+2. `Stats-0.4.0.jar`를 Paper의 `plugins` 디렉터리에 복사합니다.
 3. 서버를 한 번 시작합니다. Stats는 `plugins/Stats/config.yml`과 `plugins/Stats/command-aliases.yml`을 생성한 뒤 거기서 멈춥니다. `setup.enabled`가 `false`이므로 수집도, 데이터베이스 접속도 하지 않습니다.
 4. `plugins/Stats/config.yml`을 편집합니다.
 5. `setup.enabled: true`로 변경한 뒤 서버를 재시작하거나 `/stats reload`를 실행합니다.
@@ -195,9 +195,9 @@ afk:
 
 ### 6.3 네트워크 동작
 
-Stats 자체에는 텔레메트리, 업데이트 확인, 메트릭 보고, 어떤 종류의 HTTP 엔드포인트도 없습니다. 여는 연결은 설정한 데이터베이스로의 JDBC 연결뿐입니다. `database.type: sqlite`에서는 네트워크 연결을 전혀 열지 않습니다.
+등록된 배포판에서는 Stats가 활성화된 동안 bStats가 약 30분마다 사용 현황을 집계합니다. 공개 차트에는 참여 서버 수, 동시 접속자 합계, 플러그인·서버 버전 분포가 표시됩니다. 서버 이름이나 주소 목록은 제공되지 않습니다. Stats 설정의 `metrics.bstats.enabled` 또는 공용 `plugins/bStats/config.yml`의 `enabled`를 `false`로 설정해 끌 수 있습니다. 운영 DB의 플레이어 활동 기록은 전송 대상에서 제외됩니다. [등록 및 배포 절차](docs/CONFIG.md#bstats)
 
-별개의 경우가 하나 있으며, 이는 플러그인이 아니라 Paper의 동작입니다. `plugin.yml`은 `org.mariadb.jdbc:mariadb-java-client:3.5.2`를 Paper 라이브러리로 선언합니다. MariaDB Connector/J는 `Stats-0.3.2.jar`에 shade **되지 않으며**, 포함되면 빌드가 실패합니다. Paper가 이 좌표를 Maven Central에서 확보해 자체 라이브러리 저장소에 캐시합니다.
+별개의 경우가 하나 있으며, 이는 플러그인이 아니라 Paper의 동작입니다. `plugin.yml`은 `org.mariadb.jdbc:mariadb-java-client:3.5.2`를 Paper 라이브러리로 선언합니다. MariaDB Connector/J는 `Stats-0.4.0.jar`에 shade **되지 않으며**, 포함되면 빌드가 실패합니다. Paper가 이 좌표를 Maven Central에서 확보해 자체 라이브러리 저장소에 캐시합니다.
 
 구체적인 의미는 다음과 같습니다.
 
@@ -210,21 +210,21 @@ Stats 자체에는 텔레메트리, 업데이트 확인, 메트릭 보고, 어�
 
 ## 7. 업그레이드와 호환성
 
-**0.3.2로 업그레이드**
+**0.4.0로 업그레이드**
 
 1. 서버를 정상 종료합니다. 핫 리로드 도구는 사용하지 마십시오.
 2. 데이터베이스를 백업합니다.
-3. 기존 JAR를 `Stats-0.3.2.jar`로 교체합니다.
+3. 기존 JAR를 `Stats-0.4.0.jar`로 교체합니다.
 4. 서버를 시작하고 스키마 마이그레이션과 durable batch 복구 로그를 확인합니다.
 5. `/stats status`와 `/stats db ping`을 확인합니다.
 6. 약간의 활동을 만든 뒤 `/stats flush`를 실행하고 fact 테이블이 증가했는지 확인합니다.
 
-**0.3.2의 호환성**
+**0.4.0의 호환성**
 
 - `config-version`은 `4`, 스키마 버전은 `2`로 유지됩니다.
-- 테이블명, 컬럼, 명령, 권한, 수집 동작은 0.3.1과 동일합니다.
+- 기존 플레이어 활동 데이터에는 스키마 이관이 필요하지 않습니다.
 - 기존 SQLite, PostgreSQL, MySQL, MariaDB 설정은 그대로 유효합니다.
-- 운영상 유일한 변경은 MariaDB Connector/J가 번들 대신 Paper 라이브러리로 제공된다는 점입니다.
+- 플러그인 사용량 보고 설정은 6.3절을 참고하십시오.
 
 **스키마와 설정 마이그레이션**
 
@@ -341,7 +341,7 @@ Stats 자체에는 텔레메트리, 업데이트 확인, 메트릭 보고, 어�
 ./gradlew clean test build
 ```
 
-빌드는 Gradle 9.6.1 wrapper와 Java 25 toolchain을 사용합니다. 현재 소스의 결과물은 `build/libs/Stats-0.3.3-alpha.1.jar`이며 기본 Paper API 대상은 `26.3.build.35-alpha`입니다. 26.2 API 호환성 빌드에는 `-PpaperApiVersion=26.2.build.112-stable`을 지정하십시오. `check` 태스크는 `verifyDistribution`도 실행해 플러그인 클래스 존재, MariaDB Connector/J와 Paper/Bukkit API 부재, 필수 라이선스 고지 포함을 검증합니다.
+빌드는 Gradle 9.6.1 wrapper와 Java 25 toolchain을 사용합니다. 현재 소스의 결과물은 `build/libs/Stats-0.4.0.jar`이며 기본 Paper API 대상은 `26.3.build.273-stable`입니다. 26.2 API 호환성 빌드에는 `-PpaperApiVersion=26.2.build.112-stable`을 지정하십시오. `check` 태스크는 `verifyDistribution`도 실행해 플러그인 클래스 존재, MariaDB Connector/J와 Paper/Bukkit API 부재, 필수 라이선스 고지 포함을 검증합니다.
 
 ### 라이선스
 
